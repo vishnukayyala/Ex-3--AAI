@@ -1,9 +1,9 @@
-<H3>ENTER YOUR NAME</H3>
-<H3>ENTER YOUR REGISTER NO.</H3>
-<H3>EX. NO.3</H3>
-<H3>DATE:</H3>
-<H1 ALIGN =CENTER> Implementation of Approximate Inference in Bayesian Networks
-</H1>
+## NAME: VISHNU KM
+## REGISTER NO: 212223240185
+## EX. NO.3
+## DATE: 14/12/2026
+
+## Implementation of Approximate Inference in Bayesian Networks
 
 ## Aim: 
    To construct a python program to implement approximate inference using Gibbs Sampling.</br>
@@ -34,13 +34,67 @@
     <ul><li>Print the calculated approximate probabilities for the specified query_variable.</li></ul>
 
 
+
 ## Program:
-Insert your code here
+print("Bayesian Network Structure:")
+print(alarm_model.check_model())
 
+# Draw the graph (fixed for new matplotlib)
+G = nx.DiGraph()
+nodes = ["Burglary", "Earthquake", "Alarm", "JohnCalls", "MaryCalls"]
+edges = [
+    ("Burglary", "Alarm"),
+    ("Earthquake", "Alarm"),
+    ("Alarm", "JohnCalls"),
+    ("Alarm", "MaryCalls"),
+]
+G.add_nodes_from(nodes)
+G.add_edges_from(edges)
 
+pos = {
+    "Burglary": (0, 0),
+    "Earthquake": (2, 0),
+    "Alarm": (1, -2),
+    "JohnCalls": (0, -4),
+    "MaryCalls": (2, -4),
+}
+
+fig, ax = plt.subplots()
+nx.draw_networkx(
+    G,
+    pos=pos,
+    ax=ax,
+    with_labels=True,
+    node_size=1500,
+    node_color="skyblue",
+    font_size=10,
+    font_weight="bold",
+    arrowsize=20
+)
+plt.title("Bayesian Network: Burglar Alarm Problem")
+plt.axis("off")
+plt.show()
+
+# Gibbs Sampling
+```
+
+gibbssampler = GibbsSampling(alarm_model)
+num_samples = 10000
+samples = gibbssampler.sample(size=num_samples)
+
+query_variable = "Burglary"
+query_result = samples[query_variable].value_counts(normalize=True)
+print(f"\nApproximate probabilities of {query_variable}:")
+print(query_result)
+
+```
 
 ## Output:
-<Show your results>
+
+<img width="643" height="552" alt="image" src="https://github.com/user-attachments/assets/6a9c3866-0889-4233-9d52-45b679a4216b" />
+
+<img width="375" height="107" alt="Screenshot 2026-10-28 092005" src="https://github.com/user-attachments/assets/181f926d-9755-4531-8aee-aa740d9e6b54" />
+
 
 ## Result:
 Thus, Gibb's Sampling( Approximate Inference method) is succuessfully implemented using python.
